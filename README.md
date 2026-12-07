@@ -52,6 +52,7 @@ The game's buttons on every device:
 | TinyCircuits Thumby Color | d-pad | A | B |
 | Playdate | d-pad | A | B |
 | Libretro | d-pad | A | B |
+| Kode Dot | d-pad | top (blue) | bottom (red) |
 | Game Boy Advance | d-pad | A | B |
 | Nintendo DS | d-pad | A | B |
 | Nintendo 3DS | d-pad or circle pad | A | B |
@@ -66,6 +67,8 @@ The game's buttons on every device:
 On the Tufty 2350 a tap of HOME is B when it is let go.
 
 On the Gamebuino META holding HOME for a second goes back to its loader.
+
+The bottom button and left held together for a second go back to kodeOS on the Kode Dot, as in every kodeOS app.
 
 ## Devices
 Every [release](https://github.com/joyrider3774/znax_embedded/releases) has a build for every device. `releases/` is where a build of your own puts them, it is not part of the repository:
@@ -82,6 +85,7 @@ Every [release](https://github.com/joyrider3774/znax_embedded/releases) has a bu
 | [TinyCircuits Thumby Color](https://tinycircuits.com/products/thumby-color) | ThumbyColor_Znax.uf2 | put it into bootloader mode and copy it onto the RPI-RP2 drive that appears |
 | [Playdate](https://play.date/) | Playdate_Znax.pdx.zip | unzip it and sideload Znax.pdx, the same pdx runs in the Playdate simulator |
 | [Libretro / RetroArch](https://www.retroarch.com/) | Libretro_Znax.zip | copy znax_libretro.dll into RetroArch's cores folder and znax_libretro.info into its info folder, then Load Core and Start Core |
+| [Kode Dot](https://docs.kode.diy) | KodeDot_Znax.bin | a kodeOS app: write it into kodeOS's mailbox, `python -m esptool --chip esp32p4 write-flash 0x1a00000 KodeDot_Znax.bin`, and kodeOS adopts it on the next boot and keeps it in its launcher. In the [kode-emu](https://github.com/kodediy/kode-emu) emulator: `kode-emu install KodeDot_Znax.bin` |
 | [Game Boy Advance](https://en.wikipedia.org/wiki/Game_Boy_Advance) | GBA_Znax.gba | put it on a flash cart or open it in an emulator, the high scores are saved in the cartridge's SRAM |
 | [Nintendo DS](https://en.wikipedia.org/wiki/Nintendo_DS) | NDS_Znax.nds | put it on a flash card or open it in an emulator, the high scores are saved next to it in Znax.sav |
 | [Nintendo 3DS](https://en.wikipedia.org/wiki/Nintendo_3DS) | 3DS_Znax.3dsx | copy it into /3ds/ on the SD card and start it from the Homebrew Launcher, or open it in an emulator, the high scores are saved in sdmc:/3ds/Znax/ |
@@ -119,6 +123,8 @@ On the PlayStation Portable the game is doubled to 256x256 in the middle of the 
 
 On the PlayStation Vita the game is blown up four times to 512x512 in the middle of the display, and the high scores are saved in ux0:data/Znax/Znax.sav.
 
+On the Kode Dot the game is scaled three times to 384x384 in the middle of its 410x502 screen, by the ESP32-P4's pixel accelerator. The high scores are saved in kodeOS's own flash storage, in flash/Znax_embedded/save.bin, so it is kept without a microSD card. That build has been tried in the kode-emu emulator, not on the device itself yet.
+
 ## Building
 `python tools/build_releases.py` builds a release for every device  
 `python tools/convert_skins.py` turns the images in `assets/skins` into the headers the game includes
@@ -145,6 +151,7 @@ The script looks for everything in the place it is installed in here. A tool som
 | `--pspdev DIR` | the pspdev toolchain | `C:/psp_dev`, `PSPDEV_DIR` |
 | `--vitasdk DIR` | VitaSDK | `C:/psvita_dev`, `VITASDK` |
 | `--sdl2-mingw DIR` | SDL2's mingw package, its x86_64-w64-mingw32 folder | `SDL2_MINGW` |
+| `--kodedot-idf DIR` | ESP-IDF 6.1 for the Kode Dot build, which fetches kode-sdk itself on its first build | `C:/github/esp-idf-v6.1`, `KODEDOT_IDF_PATH` |
 
 Only the devices being built need their tool, so one missing toolchain does not stop the rest:
 
