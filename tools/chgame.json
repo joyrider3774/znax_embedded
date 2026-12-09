@@ -8,5 +8,11 @@
   "license": "MIT",
   "url": "https://github.com/joyrider3774/znax_embedded",
   "sourceUrl": "https://github.com/joyrider3774/znax_embedded",
-  "sdcard": "sdcard"
+  "sdcard": "sdcard",
+  "buttons": [
+    {"control": "D-pad", "action": "Move cursor"},
+    {"control": "A", "action": "Confirm / select block"},
+    {"control": "B", "action": "Back"},
+    {"control": "Hold START", "action": "Back to game menu"}
+  ]
 }
