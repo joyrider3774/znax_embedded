@@ -6,9 +6,9 @@ Znax is a remake of a game by Nick Kouvaris. It is a sort of puzzle / arcade gam
 ## Screenshots
 The browser build, at twice the game's own 128x128:
 
-| Title screen | In game |
-| --- | --- |
-| ![Znax title screen](metadata/screenshots/title.png) | ![Znax in game](metadata/screenshots/ingame.png) |
+| Title screen | In game | Box art |
+| --- | --- | --- |
+| ![Znax title screen](metadata/screenshots/title.png) | ![Znax in game](metadata/screenshots/ingame.png) | <img src="metadata/boxart.png" alt="Znax box art" width="256"> |
 
 ## Game Features / changes:
 - High score saving and loading
