@@ -60,6 +60,12 @@ The game's buttons on every device:
 | PlayStation | d-pad | Cross | Circle |
 | PlayStation Portable | d-pad or the analog stick | Cross | Circle |
 | PlayStation Vita | d-pad or the left stick | Cross | Circle |
+| Nintendo Switch | d-pad or either stick | A | B |
+| Wii, Wii Remote held sideways | d-pad | 2 | 1 |
+| Wii, Wii Remote held upright | d-pad | A | B |
+| Wii, Classic Controller | d-pad | a | b |
+| GameCube (and Wii) | d-pad or the stick | A | B |
+| Wii U, GamePad or Pro Controller | d-pad or the left stick | A | B |
 | Windows | arrow keys | X | C |
 | MS-DOS | arrow keys | X | C |
 | Browser | arrow keys | X | C |
@@ -93,6 +99,10 @@ Every [release](https://github.com/joyrider3774/znax_embedded/releases) has a bu
 | [PlayStation](https://en.wikipedia.org/wiki/PlayStation_(console)) | PSX_Znax.exe | open it in an emulator or send it to a console that runs unsigned code, the progress is not saved yet |
 | [PlayStation Portable](https://en.wikipedia.org/wiki/PlayStation_Portable) | PSP_Znax.PBP | rename it to EBOOT.PBP and put it in ms0:/PSP/GAME/Znax/ on the memory stick, or open it in PPSSPP |
 | [PlayStation Vita](https://en.wikipedia.org/wiki/PlayStation_Vita) | Vita_Znax.vpk | install it with VitaShell on a Vita with homebrew enabled, or open it in Vita3K |
+| [Nintendo Switch](https://en.wikipedia.org/wiki/Nintendo_Switch) | Switch_Znax.nro | copy it into /switch/ on the SD card and start it from the Homebrew Menu, or open it in Ryujinx. + goes back to the Homebrew Menu, the options are saved in sdmc:/switch/Znax_v1.0/ |
+| [Wii](https://en.wikipedia.org/wiki/Wii) | Wii_Znax.zip | unzip it into the root of the SD card (or USB drive): the Homebrew Channel lists it from apps/Znax/, with its icon and description. HOME goes back to the Homebrew Channel, the options are saved beside boot.dol. Or open boot.dol in Dolphin |
+| [GameCube](https://en.wikipedia.org/wiki/GameCube) | GameCube_Znax.dol | start it from Swiss, or open it in Dolphin. START goes back to the loader, the options are saved beside the .dol when it was started from an SD card adapter |
+| [Wii U](https://en.wikipedia.org/wiki/Wii_U) | WiiU_Znax.wuhb | copy it into wiiu/apps/ on the SD card and start it from Aroma's menu, with its icon and splash screens, or open it in Cemu. HOME is the console's own menu, the options are saved in wiiu/Znax_v1.0/ on the SD card |
 | [CHGame](https://github.com/bateske/CHGame) | `CHGame_Znax.bin` **and** `ZNAX.DAT` (and `CHGame_Znax.chgame`) | **Which board:** `CHGame_Znax.bin` is for CHGame Rev1 and Rev 1.5, the current boards (`CHGame_Znax_rev1.bin` is the same build); a Rev0 takes `CHGame_Znax_rev0.bin`. A build runs only on the board it was built for, and the `.chgame` cart holds both, so the tools that install it pick the right one. Then flash it over USB with the `chgame-upload` that comes with the board package: `chgame-upload -port COM6 flash CHGame_Znax.bin -run`. **and copy `ZNAX.DAT` into the root of the microSD card**. The game's pictures are on that card and it draws nothing without it: it says so on a screen of its own and stops. Copy the file to a freshly formatted card if it says the file is in too many pieces. A `.chgame` cart of the same build is written beside them, `CHGame_Znax.chgame`: one file holding the program, the card file, its cover picture and the game's details, in the format that repository's `spec/chgame.md` sets out. Install it from a clone of [CHGame](https://github.com/bateske/CHGame). **On to the SD card**, which is how the console installs it from its own menu: `python tools/chgame.py cart prepare CHGame_Znax.chgame cardfiles` writes the game as a `.CHG` under `GAMES/`, the menu's own files beside it and `ZNAX.DAT` in the root, and you copy everything in `cardfiles` to the card's root. `cart deploy CHGame_Znax.chgame --card E:\ --no-flash` writes straight to a mounted card instead, without the menu's files. **Over USB**: `cart deploy CHGame_Znax.chgame --port COM6`, which flashes it and writes its card file in one go when `--card` is given too. The `.bin` and the `.DAT` above are all you need to do it by hand instead. |
 | Windows | Windows_Znax.exe | runs on its own, the high scores are saved next to it in Znax.sav |
 | MS-DOS | DOS_Znax.zip | unzip ZNAX.EXE onto a DOS machine or into DOSBox and run it, the high scores are saved next to it in ZNAX.SAV |
@@ -123,6 +133,12 @@ On the PlayStation Portable the game is doubled to 256x256 in the middle of the 
 
 On the PlayStation Vita the game is blown up four times to 512x512 in the middle of the display, and the high scores are saved in ux0:data/Znax/Znax.sav.
 
+On the Nintendo Switch the game is scaled to 720x720 in the middle of the 1280x720 screen, docked or in the hand, with black bars at the sides. Any of the usual controllers plays it. Its tones are a square wave played through audout at 48 kHz. The .nro carries its own icon (the box art) and details for the Homebrew Menu, and its application ID is 054A4F5952001000, in step with the Vita's JOYR00001.
+
+On the Wii and the GameCube the game is scaled to the height of the television picture in its middle, with black bars at the sides, and kept square on a PAL picture and on a Wii set to 16:9. The Wii plays it with a Wii Remote held sideways or upright (its accelerometer tells the game which, so the d-pad always points the way it looks; - and + are L and R), a Classic Controller or a GameCube controller, the GameCube with its own controller. Its tones are a square wave looped on one of ASND's voices.
+
+On the Wii U the game is scaled to 720x720 in the middle of the television picture and shown on the GamePad at the same time, through SDL2, with black bars at the sides. It plays with the GamePad, a Pro Controller, a Classic Controller or a Wii Remote held sideways (2 = A, 1 = B, - and + are L and R), and its tones are a square wave made in SDL2's audio callback. The .wuhb has no title ID of its own: Aroma and Cemu make one from it.
+
 On the Kode Dot the game is scaled three times to 384x384 in the middle of its 410x502 screen, by the ESP32-P4's pixel accelerator. The high scores are saved in kodeOS's own flash storage, in flash/Znax_embedded/save.bin, so it is kept without a microSD card. That build has been tried in the kode-emu emulator, not on the device itself yet.
 
 ## Building
@@ -142,7 +158,7 @@ The script looks for everything in the place it is installed in here. A tool som
 | `--playdate-sdk DIR` | the Playdate SDK | `C:/playdate/PlaydateSDK`, `PLAYDATE_SDK_PATH` |
 | `--playdate-arm DIR` | the bin folder of the ARM gcc the Playdate needs | `PLAYDATE_ARM_BIN` |
 | `--libretro-common DIR` | libretro-common | `C:/github/libretro-common`, `LIBRETRO_COMMON_DIR` |
-| `--devkitpro DIR` | devkitARM with libgba, libnds, calico, libctru and tools | `C:/devkitarm`, `DEVKITPRO` |
+| `--devkitpro DIR` | devkitARM with libgba, libnds, calico, libctru, devkitA64 with libnx, devkitPPC with libogc and wut, SDL2 for the Wii U, and tools | `C:/devkitarm`, `DEVKITPRO` |
 | `--psn00bsdk DIR` | PSn00bSDK | `C:/psn00bsdk`, `PSN00BSDK_PREFIX` |
 | `--n64 DIR` | the mips64-elf toolchain with libdragon | `C:/n64_dev`, `N64_INST` |
 | `--emsdk DIR` | the Emscripten SDK | `C:/github/emsdk`, `EMSDK` |
@@ -229,6 +245,9 @@ The PlayStation build needs PSn00bSDK, see `platforms/psx/CMakeLists.txt`
 The Nintendo 64 build needs the mips64-elf toolchain and libdragon, see `platforms/n64/CMakeLists.txt`  
 The PSP build needs the pspdev toolchain, see `platforms/psp/CMakeLists.txt` (pspdev has no Windows build, so on Windows it is built from WSL)  
 The Vita build needs VitaSDK, see `platforms/vita/CMakeLists.txt`  
+The Nintendo Switch build needs devkitA64 and libnx, see `platforms/switch/CMakeLists.txt`  
+The Wii and GameCube builds need devkitPPC and libogc, see `platforms/ogc/CMakeLists.txt`  
+The Wii U build needs devkitPPC, wut and devkitPro's wiiu-sdl2, see `platforms/wiiu/CMakeLists.txt`  
 The browser build needs Emscripten, see `platforms/web/CMakeLists.txt`  
 The MS-DOS build needs DJGPP, see `platforms/dos/CMakeLists.txt`
 
