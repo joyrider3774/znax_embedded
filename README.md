@@ -10,6 +10,11 @@ The browser build, at twice the game's own 128x128:
 | --- | --- | --- |
 | ![Znax title screen](metadata/screenshots/title.png) | ![Znax in game](metadata/screenshots/ingame.png) | <img src="metadata/boxart.png" alt="Znax box art" width="256"> |
 
+## Gameplay video
+[metadata/video/gameplay.mp4](metadata/video/gameplay.mp4) shows a few rectangles being made, with sound. It was recorded
+from the [Mote port](https://github.com/joyrider3774/mote_games/tree/master/znax) of Znax for the Thumby Color, in
+Mote Studio's emulator, at 512x512 (four times the game's 128x128).
+
 ## Game Features / changes:
 - High score saving and loading
 - Optimized Game time, games take less time than in original gp2x game
