@@ -137,6 +137,9 @@ TARGETS = [
     ("Tufty", "", {}),
     ("ThumbyColor", "", {}),
     ("Windows", "", {}),
+    # black & white, as the monochrome devices show the game: drawn through a 1 bpp buffer, which
+    # takes the black & white skin on its own (see FORCESKIN in defines.h)
+    ("Windows", "_BW", {"SCREENBUFFER": 1}),
     ("Web", "", {}),
     ("DOS", "", {}),
     # the same program with its colours not spread, to compare against on a 256 colour
