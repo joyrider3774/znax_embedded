@@ -703,9 +703,16 @@ def make_cart(built, chgame_dir, log, arduino_cli=None):
             for step in steps:
                 f.write("\n$ chgame %s\n" % " ".join(step))
                 f.flush()
-                if subprocess.run([sys.executable, tool] + step, env=env,
-                                  stdout=f, stderr=subprocess.STDOUT).returncode != 0:
-                    return None, "chgame %s failed, see %s" % (step[1], os.path.basename(log))
+                result = subprocess.run([sys.executable, tool] + step, env=env, text=True,
+                                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                f.write(result.stdout)
+                if result.returncode != 0:
+                    #what chgame said, in the line the build prints: CI keeps the logs only when the
+                    #whole run fails, and a missing cart does not fail it
+                    said = [l.strip() for l in result.stdout.splitlines() if l.strip()]
+                    errors = [l for l in said if l.lower().startswith("error")] or said[-1:]
+                    return None, "chgame %s failed: %s (see %s)" % (step[1], " | ".join(errors) or "no output",
+                                                                    os.path.basename(log))
     return out, None
 
 
